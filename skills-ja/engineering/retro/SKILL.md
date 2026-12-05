@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 ## ステップ
 
-1. 文章のスタイルガイドとして、Skill tool を `writing-for-agents` で呼ぶ。
+1. steering file のスタイルガイドとして、Skill tool を `writing-for-agents` で呼ぶ。
 
 2. ユーザーが指定したセッションの一次情報を読む。このマシン上のセッションのログを探す必要があるかもしれない。ユーザーがセッションを指定しなければ、現在のセッションを対象にする。
 

@@ -18,9 +18,12 @@ ADR は `docs/adr/` に置き、連番を使う: `0001-slug.md`、`0002-slug.md`
 
 これらは本物の価値を加えるときにだけ含めろ。ほとんどの ADR には不要だ。
 
-- **Status** frontmatter (`proposed | accepted | deprecated | superseded by ADR-NNNN`) ── 決定が見直されるときに有用
 - **Considered Options** ── 却下した選択肢を覚えておく価値があるときにだけ
 - **Consequences** ── 自明でない下流への影響を明示する必要があるときにだけ
+
+## 決定が変わるとき
+
+アプリが _何を_ するかはコードが語り、その点の source of truth であり続ける。ADR が加えるのは _なぜ_ だ。コードが ADR から先へ進んだら、新しい決定について新しい ADR を書き、古いやり方をその Considered Options に挙げ（「こうしていたが、〜のためやめた」）、古い ADR は削除しろ。Git が保持している。下の基準を満たさない ADR も削除しろ。
 
 ## 採番
 
