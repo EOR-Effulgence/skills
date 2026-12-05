@@ -61,9 +61,9 @@ shallow だと疑うものには **deletion test** を適用しろ: それを削
 
 ### 3. Grilling loop
 
-ユーザーが候補を選んだら、Skill tool を "grilling" で呼んで decision tree を一緒に歩く。制約、依存、deepen された Module の形、seam の裏に何が座るか、どのテストが生き残るか。
+ユーザーが候補を選んだら、Skill tool を "grilling" と "domain-modeling" の 2 回呼ぶ。decision tree を一緒に歩く。制約、依存、deepen された Module の形、seam の裏に何が座るか、どのテストが生き残るか。
 
-判断が固まり次第、副作用がインラインで発生する。進めながらドメインモデルを最新に保つため Skill tool を "domain-modeling" で呼べ:
+判断が固まり次第、副作用がインラインで発生する:
 
 - **deepen した Module を `GLOSSARY.md` に無い概念にちなんで命名しようとしているか?** その用語を `GLOSSARY.md` に追加する。ファイルが存在しなければ遅延的に作成する。
 - **会話中に曖昧な用語を研ぎ澄ましたか?** その場で `GLOSSARY.md` を更新する。

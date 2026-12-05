@@ -12,7 +12,7 @@ issue tracker は事前に渡されているはずだ。渡されていなけれ
 
 ticket はステップのリストではない。ticket 同士に blocking 関係を持つ **task graph** だ。つまり、着手できる ticket の **frontier** が常に存在する。
 
-subagent はどれも新しい context window で起動しろ。
+デバッグも含め、手を動かす作業はすべて subagent に委ね、どの subagent も新しい context window で起動しろ。
 
 subagent とのやり取りは最小限にしろ。主に **context pointer** でやり取りする: spec、ticket、research のメモ、過去の commit を指す。pointer でたどれる情報を重複させるな。
 
@@ -37,6 +37,6 @@ subagent とのやり取りは最小限にしろ。主に **context pointer** �
 
 7. すべての ticket が完了したら、integration branch に対して Skill tool を `code-review` で呼ぶ。code review が挙げた問題は、新しい 1 つの **implementer subagent** ですべて直す。
 
-8. draft PR があれば、review 可能な状態にする。無ければ、各 ticket を issue tracker が作業を閉じる方法で解決し、integration branch を報告する。
+8. draft PR があれば、本文を書き直し（作業を閉じる参照は残す）、code review の報告を PR にコメントしてから、review 可能な状態にする。無ければ、各 ticket を issue tracker が作業を閉じる方法で解決し、integration branch を報告する。
 
 9. すべての **implementer subagent** の worktree を片付ける。

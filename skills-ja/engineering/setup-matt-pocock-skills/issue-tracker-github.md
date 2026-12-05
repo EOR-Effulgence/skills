@@ -45,6 +45,6 @@ GitHub issue を作る。
 - **Map**: `wayfinder:map` ラベルを付けた 1 つの issue。Notes / Decisions-so-far / Fog の body を保持する。`gh issue create --label wayfinder:map`。
 - **Child ticket**: GitHub の sub-issue として map にリンクされた issue（**issue を親の sub-issue にする** を参照）。sub-issue が有効でない場合は、map の body のタスクリストに child を追加し、child の body の先頭に `Part of #<map>` を置く。ラベルは `wayfinder:<type>`（`research`/`prototype`/`grilling`/`task`）。claim されると、チケットは駆動している dev にアサインされる。
 - **Blocking**: 規約の **Blocking** を参照。
-- **Frontier query**: map の open な child を一覧し（`gh issue list --state open`、map の sub-issues / タスクリストにスコープする）、open な blocker（**open な blocker を数える** を参照、または `Blocked by` 行の open な issue）を持つものや assignee のあるものを落とす。map の順序で最初のものが勝つ。
+- **Frontier query**: map の open な sub-issue のうち、assignee が無く open な blocker も無いものを、map の順序で一覧する。最初のものが勝つ。`gh api --paginate repos/{owner}/{repo}/issues/<map>/sub_issues --jq '.[] | select(.state == "open" and (.assignees | length) == 0 and .issue_dependencies_summary.blocked_by == 0) | "#\(.number) \(.title)"'`。sub-issues が無いときは、代わりに map のタスクリストから child を読み、assignee のあるものと、`Blocked by` 行に open な issue があるものを落とす。
 - **Claim**: `gh issue edit <n> --add-assignee @me`。セッション最初の書き込み。
 - **Resolve**: `gh issue comment <n> --body "<answer>"`、次に `gh issue close <n>`、次に map の Decisions-so-far に context ポインタ（gist + リンク）を追記する。

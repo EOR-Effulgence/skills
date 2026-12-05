@@ -27,13 +27,13 @@ engineering skills が前提とするリポジトリ単位の設定を scaffold 
 - `docs/agents/`: この skill の過去の出力が既に存在するか？
 - `.scratch/`: ローカル markdown の issue tracker 規約が既に使われている兆候
 - `triage` skill はインストール済みか？（この skill と同じ階層にある `triage` skill フォルダ、または利用可能な skills 内の `triage`。）これで Section B を実行するかどうかが決まる。
-- Monorepo のシグナル: `pnpm-workspace.yaml`、`package.json` の `workspaces` フィールド、または独自の `src/` を持つ、中身の入った `packages/*`。本当に大規模なマルチパッケージリポジトリにのみ存在する。これらが無ければ single-context であり、ほぼすべてのリポジトリがそうだ。
+- DDD の意味での [bounded context](https://martinfowler.com/bliki/BoundedContext.html)。ほぼすべてのリポジトリは 1 つだけ持つ。
 
 ### 2. 発見を提示して尋ねる
 
 存在するものと欠けているものを要約する。次にセクションを順に扱う。1 セクション、1 回答、次へ。
 
-各セクションは推奨回答を先頭に置き、ユーザーが一言で受け入れられるようにする。選択が本当に分岐するときだけ 1 行の説明を添える。探索で既に決着している場合はセクションごと飛ばす（`triage` が未インストールなら Section B、monorepo が無ければ Section C）。
+各セクションは推奨回答を先頭に置き、ユーザーが一言で受け入れられるようにする。選択が本当に分岐するときだけ 1 行の説明を添える。探索で既に決着している場合はセクションごと飛ばす（`triage` が未インストールなら Section B、bounded context が 1 つだけなら Section C）。
 
 **Section A: Issue tracker.**
 
@@ -60,7 +60,7 @@ GitHub や GitLab の tracker には、到達できる repo が要る。ユー�
 
 **Section C: Domain docs.** デフォルトは **single-context**、つまりリポジトリルートに `GLOSSARY.md` 1 つ + `docs/adr/` だ。これはほぼすべてのリポジトリに合う。尋ねずに書く。
 
-**multi-context**（ルートの `GLOSSARY-MAP.md` が context ごとの `GLOSSARY.md` ファイルを指す）を提示するのは、探索で monorepo のシグナルを見つけたときだけ。その場合はどのレイアウトを望むか確認する。
+**multi-context**（ルートの `GLOSSARY-MAP.md` が context ごとの `GLOSSARY.md` ファイルを指す）を提示するのは、探索で複数の bounded context を見つけたときだけ。その場合はどのレイアウトを望むか確認する。
 
 ### 3. 確認して編集する
 
@@ -101,6 +101,8 @@ GitHub や GitLab の tracker には、到達できる repo が要る。ユー�
 [one-line summary of layout: "single-context" or "multi-context"]. See `docs/agents/domain.md`.
 ```
 
+GitLab では、`### Issue tracker` の summary の末尾に次を置く: "Write merge request (MR) descriptions with the `pr` skill."
+
 `### Triage labels` サブブロックを含め、`docs/agents/triage-labels.md` を書くのは、`triage` がインストール済みで Section B を実行したときのみ。そうでなければ両方とも省く。
 
 Section B を GitHub か GitLab で実行したときは、tracker に無い設定済みのラベルをそれぞれ作る（`gh label create` / `glab label create`）。
@@ -117,4 +119,4 @@ Section B を GitHub か GitLab で実行したときは、tracker に無い設�
 
 ### 5. 完了
 
-セットアップが完了したこと、そしてどの engineering skills がこれらのファイルから読むようになるかをユーザーに伝える。後から `docs/agents/*.md` を直接編集できること、この skill の再実行が必要なのは issue tracker を切り替えたいときやゼロからやり直したいときだけであることも伝える。
+セットアップが完了したことをユーザーに伝える。後から `docs/agents/*.md` を直接編集できること、この skill の再実行が必要なのは issue tracker を切り替えたいときやゼロからやり直したいときだけであることも伝える。
