@@ -83,9 +83,9 @@ issue tracker と triage ラベルの語彙は事前に提示されているは�
 
 <issue-template>
 
-## Parent
+## Parent (optional)
 
-tracker 上の親 issue への参照（元資料が既存 issue だった場合のみ。そうでなければこのセクションは省略）。
+親 issue のタイトルと、それに続く tracker 上の参照。
 
 ## What to build
 

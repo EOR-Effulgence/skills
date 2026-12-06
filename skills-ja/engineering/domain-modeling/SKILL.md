@@ -9,7 +9,7 @@ description: プロジェクトの domain model を構築し研ぎ澄ます。�
 
 ## ファイル構成
 
-ほとんどの repo は単一の context を持つ:
+ほとんどの repo は、DDD の意味での [bounded context](https://martinfowler.com/bliki/BoundedContext.html) を 1 つだけ持つ:
 
 ```
 /

@@ -3,7 +3,7 @@ name: code-review
 description: 固定点（commit / branch / tag / merge-base）以降の変更を、Standards 軸（コードがこのリポジトリの文書化されたコーディング標準に従っているか）と Spec 軸（コードが起点となった issue/spec の要求に合致しているか）の 2 軸でレビューする。両レビューを parallel sub-agent で走らせ、並べて報告する。Review changes since a fixed point along two axes (Standards and Spec), running both reviews in parallel sub-agents and reporting them side by side. 日本語トリガー例 / "この branch をレビューして" "PR をレビューして" "X 以降の変更をレビュー" / English / "review this branch" "review since X"
 ---
 
-ユーザーが指定した固定点と `HEAD` の間の diff を 2 軸でレビューする:
+ユーザーが指定した固定点以降の変更を 2 軸でレビューする:
 
 - **Standards**: コードがこのリポジトリの文書化されたコーディング標準に準拠しているか?
 - **Spec**: コードが起点となった issue / spec を忠実に実装しているか?
@@ -18,7 +18,7 @@ issue tracker は事前に渡されているはずだ。渡されていなけれ
 
 ユーザーが言ったものが固定点だ。commit SHA、branch 名、tag、`main`、`HEAD~5` など。指定が無ければ尋ねろ。
 
-diff コマンドを一度だけ確定する: `git diff <fixed-point>...HEAD`（three-dot なので比較は merge-base に対して行われる）。また `git log <fixed-point>..HEAD --oneline` で commit のリストを控えておく。
+diff は、`git diff --merge-base <fixed-point>` に、未追跡のファイル（`git ls-files --others --exclude-standard`）を加えたものだ。commit のリストは `git log <fixed-point>..HEAD --oneline` で出す。
 
 先に進む前に、固定点が解決できること（`git rev-parse <fixed-point>`）と diff が空でないことを確認しろ。不正な ref や空の diff は、2 つの parallel sub-agent の内側ではなくここで失敗させる。
 
@@ -61,13 +61,13 @@ diff コマンドを一度だけ確定する: `git diff <fixed-point>...HEAD`（
 
 **Standards sub-agent prompt**: 含めるもの
 
-- diff コマンド一式と commit リスト。
+- 2 つの diff コマンドと commit リスト。
 - ステップ 3 で見つけた standards の出所ファイルのリスト、**加えてステップ 3 の smell baseline** を全文貼り付ける。sub-agent はそれに他からアクセスできない。
 - ブリーフ: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls. Documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
 
 **Spec sub-agent prompt**: 含めるもの
 
-- diff コマンドと commit リスト。
+- 2 つの diff コマンドと commit リスト。
 - spec のパス、または fetch した内容。
 - ブリーフ: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
 

@@ -23,7 +23,7 @@ skill が何をするかを述べる前、あるいはステップを飛ばす�
    - 学んだことを **`/handoff`** で戻し、元の idea スレッドから参照する。
 3. **分岐: これは multi-session の build か?**
    - **Yes** → **`/to-spec`**（スレッドを spec に変換）、続いて **`/to-tickets`** で tracer-bullet ticket に分割する。各 ticket は自身の **blocking edge** を宣言する。そのあと ticket を次の 2 通りのどちらかでさばく:
-     - ticket ごとに **`/implement`** を起動し、**各回のあいだで `/clear` して context を空にする**。ローカル tracker では `.scratch/<feature>/issues/` 配下に 1 ticket 1 ファイルとなり、blocker 優先で手作業でさばく。実 tracker では edge がネイティブの blocking link になるので、blocker が完了した ticket はどれでも掴める。各 ticket は自己完結しているので、直前の ticket の context は捨ててよい。
+     - ticket ごとに **`/implement`** を起動し、**各回のあいだで `/clear` して context を空にする**。ローカル tracker では `.scratch/<feature>/issues/` 配下に 1 ticket 1 ファイルとなり、blocker 優先で手作業でさばく。実 tracker では edge がネイティブの blocking link になるので、blocker が完了した ticket はどれでも掴める。各回に要るのはその ticket と spec だけなので、直前の ticket の context は捨ててよい。
      - **`/implement-spec`** で spec 全体を 1 回で実装する。ticket を **task graph** として読み、準備のできた **frontier** に implementer subagent を並列に走らせ、すべてを 1 本の **integration branch** に載せる。各 ticket を自分で動かすより build を指揮したいときに手を伸ばせ。
    - **No** → 同じ context window の中で、ここで直接 **`/implement`**。
 
@@ -35,7 +35,7 @@ skill が何をするかを述べる前、あるいはステップを飛ばす�
 
 ### Context hygiene
 
-ステップ 1〜3 は **1 つの途切れない context window** に収めろ。`/to-tickets` が終わるまで compact もクリアもするな。そうすれば grilling、spec、ticket がすべて同じ思考の上に積み上がる。各 `/implement` はそのあと ticket を起点に、まっさらな状態から始まる。`/retro` は、振り返る対象のセッションの中で、クリアする前に走らせろ。クリアしたあとなら、代わりにそのセッションのログを指せ。
+ステップ 1〜3 は **1 つの途切れない context window** に収めろ。`/to-tickets` が終わるまで compact もクリアもするな。そうすれば grilling、spec、ticket がすべて同じ思考の上に積み上がる。各 `/implement` はそのあと ticket とその spec を起点に、まっさらな状態から始まる。`/retro` は、振り返る対象のセッションの中で、クリアする前に走らせろ。クリアしたあとなら、代わりにそのセッションのログを指せ。
 
 これの上限が **[smart zone](https://www.aihero.dev/ai-coding-dictionary/smart-zone)** だ。モデルがまだ鋭く推論できる窓（state-of-the-art モデルで ~150k tokens）を指す。もしセッションが `/to-tickets` の前にそこへ近づいたら、劣化した状態で押し切るな。最も近い phase boundary で `/compact` して続けろ（Phase boundaries 参照）。
 
