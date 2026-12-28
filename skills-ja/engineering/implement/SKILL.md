@@ -8,10 +8,10 @@ disable-model-invocation: true
 
 ユーザーが ticket の参照を渡したら、issue tracker からその ticket（と、あればその spec）を取得し、始める前にそのタイトルを示せ。参照が曖昧なら尋ねろ。
 
-合意済みの seam では、可能な限り Skill tool を "tdd" で呼ぶ。
+振る舞いを変える前に、Skill tool を "tdd" で呼ぶ。
 
 typecheck をこまめに実行し、単一の test ファイルもこまめに実行し、full test suite は最後に一度だけ実行する。
 
 完了したら、作業を current branch に commit する。
 
-そのあと、Skill tool を "code-review" で呼んで作業をレビューする。修正はその上に commit する。
+そのあと、Skill tool を "code-review" で呼んで、このセッションで行ったすべての commit をレビューする。修正はその上に commit する。

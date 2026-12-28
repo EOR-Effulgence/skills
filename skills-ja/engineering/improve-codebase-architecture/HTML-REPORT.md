@@ -13,7 +13,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script type="module">
       import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
-      mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "loose" });
+      mermaid.initialize({ startOnLoad: true, theme: "neutral" });
     </script>
     <style>
       /* small custom layer for things Tailwind doesn't cover cleanly:
@@ -39,7 +39,7 @@
 
 ## Candidate card
 
-図が重みを担う。散文はまばらで平易、そして glossary 用語（`/codebase-design` skill 由来）を仰々しさなしに使う。
+図が重みを担う。散文はまばらで平易、そして glossary 用語（`codebase-design` skill 由来）を仰々しさなしに使う。
 
 各候補は 1 つの `<article>`:
 
@@ -105,7 +105,7 @@ Before: 関数呼び出しのツリーをネストしたボックスとして描
 
 ## Tone
 
-平易な英語で簡潔に。ただしアーキテクチャの名詞と動詞は `/codebase-design` skill からそのまま来る。簡潔さは流れる言い訳にならない。
+平易な英語で簡潔に。ただしアーキテクチャの名詞と動詞は `codebase-design` skill からそのまま来る。簡潔さは流れる言い訳にならない。
 
 **必ずこう使え:** module、interface、implementation、depth、deep、shallow、seam、adapter、leverage、locality。
 
@@ -120,4 +120,4 @@ Before: 関数呼び出しのツリーをネストしたボックスとして描
 
 **Wins の箇条書き** は gain を glossary 用語で名指す: *"locality: bugs concentrate in one module"*、*"leverage: one interface, N call sites"*、*"interface shrinks; implementation absorbs the wrappers"*。*"easier to maintain"* や *"cleaner code"* とは書くな。それらの用語は glossary に無く、居場所を稼いでいない。
 
-ヘッジも、前置きも、"it's worth noting that…" も無し。一文が箇条書きにできるなら、箇条書きにしろ。箇条書きが削れるなら、削れ。ある用語が `/codebase-design` の glossary に無いなら、新しいものを発明する前に glossary にあるものへ手を伸ばせ。
+ヘッジも、前置きも、"it's worth noting that…" も無し。一文が箇条書きにできるなら、箇条書きにしろ。箇条書きが削れるなら、削れ。ある用語が `codebase-design` の glossary に無いなら、新しいものを発明する前に glossary にあるものへ手を伸ばせ。
