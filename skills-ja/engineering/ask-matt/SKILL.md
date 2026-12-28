@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 skill が何をするかを述べる前、あるいはステップを飛ばすよう勧める前に、その skill の SKILL.md を読め: ここの要約は道案内のためだけのものだ。
 
-**flow** とは skill 群を貫く経路だ。ほとんどの経路は 1 本の **main flow** に沿って走り、2 本の **on-ramp** がそこへ合流する。それ以外はすべて standalone か、あるいはその下で走る vocabulary layer だ。
+**flow** とは skill 群を貫く経路だ。ほとんどの経路は 1 本の **main flow** に沿って走り、3 本の **on-ramp** がそこへ合流する。それ以外はすべて standalone か、あるいはその下で走る vocabulary layer だ。
 
 ## main flow: idea → ship
 

@@ -47,4 +47,4 @@ GitHub issue を作る。
 - **Blocking**: 規約の **Blocking** を参照。
 - **Frontier query**: map の open な sub-issue のうち、assignee が無く open な blocker も無いものを、map の順序で一覧する。最初のものが勝つ。`gh api --paginate repos/{owner}/{repo}/issues/<map>/sub_issues --jq '.[] | select(.state == "open" and (.assignees | length) == 0 and .issue_dependencies_summary.blocked_by == 0) | "#\(.number) \(.title)"'`。sub-issues が無いときは、代わりに map のタスクリストから child を読み、assignee のあるものと、`Blocked by` 行に open な issue があるものを落とす。
 - **Claim**: `gh issue edit <n> --add-assignee @me`。セッション最初の書き込み。
-- **Resolve**: `gh issue comment <n> --body "<answer>"`、次に `gh issue close <n>`、次に map の Decisions-so-far に context ポインタ（gist + リンク）を追記する。
+- **Resolve**: `gh issue comment <n> --body "<answer>"`、次に `gh issue close <n>`、次に map の `## Decisions so far` 見出しの下に context ポインタ（gist + リンク）を追加する。

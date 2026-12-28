@@ -51,7 +51,7 @@ shallow だと疑うものには **deletion test** を適用しろ: それを削
 
 レポートの末尾は **Top recommendation** セクションで締める: どの候補を最初に取り組むか、そしてなぜか。
 
-**ドメインには GLOSSARY.md の vocabulary を、アーキテクチャには `/codebase-design` の vocabulary を使え。** `GLOSSARY.md` が "Order" を定義しているなら、"the Order intake module" と言え。"the FooBarHandler" でも、"the Order service" でもない。
+**ドメインには GLOSSARY.md の vocabulary を、アーキテクチャには `codebase-design` skill の vocabulary を使え。** `GLOSSARY.md` が "Order" を定義しているなら、"the Order intake module" と言え。"the FooBarHandler" でも、"the Order service" でもない。
 
 **ADR との衝突**: 候補が既存の ADR と矛盾する場合、その ADR を見直す価値があるほど摩擦が本物のときだけ表に出す。カード内で明確に印を付ける（例: warning callout: _"contradicts ADR-0007, but worth reopening because…"_）。ある ADR が禁じる理論上のリファクタをすべて列挙するな。
 

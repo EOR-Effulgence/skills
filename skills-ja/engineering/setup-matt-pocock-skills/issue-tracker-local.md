@@ -27,4 +27,4 @@
 - **Blocking**: 先頭付近の `Blocked by: NN, NN` 行。列挙されたすべてのファイルが `resolved` になればチケットは unblock される。
 - **Frontier**: `.scratch/<effort>/issues/` をスキャンし、open で unblock 済みかつ unclaimed のファイルを探す。番号で最初のものが勝つ。
 - **Claim**: 作業の前に `Status: claimed` を設定して保存する。
-- **Resolve**: `## Answer` 見出しの下に答えを追記し、`Status: resolved` を設定し、次に map の `map.md` の Decisions-so-far に context ポインタ（gist + リンク）を追記する。
+- **Resolve**: `## Answer` 見出しの下に答えを追記し、`Status: resolved` を設定し、次に `map.md` の `## Decisions so far` 見出しの下に context ポインタ（gist + リンク）を追加する。
